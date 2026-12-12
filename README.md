@@ -61,6 +61,16 @@ Templates or arguments built at run time are skipped, never guessed. So a clean 
 
 Add `--strict` to fail on warnings and `--format github` for annotations on pull requests. Exit codes: `0` ok, `1` problems, `2` bad input.
 
+As a [pre-commit](https://pre-commit.com) hook:
+
+```yaml
+repos:
+  - repo: https://github.com/NHTanvir/prompt-template-vars
+    rev: 5cd754ff7d84b4fa0bbcb364335f37114297216d
+    hooks:
+      - id: prompt-template-vars
+```
+
 ## Rules
 
 | Code | Level | Problem |

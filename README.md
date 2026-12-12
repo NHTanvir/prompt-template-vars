@@ -35,6 +35,32 @@ for finding in check("Use {context} to answer {question}", "fstring", provided={
 
 Formats: `fstring` (also `str.format` and LangChain's default), `jinja2` and `mustache`.
 
+In a test suite:
+
+```python
+from prompt_template_vars import assert_template_vars
+
+def test_prompt():
+    assert_template_vars(PROMPT, "fstring", provided=["context", "question"])
+```
+
+## Use it from the shell
+
+```bash
+prompt-template-vars check src/            # templates inside Python files
+prompt-template-vars list prompt.j2        # variables of one template file
+```
+
+`check` reads these patterns when the template and the arguments are literals:
+
+- `"...".format(name=...)`
+- `PromptTemplate.from_template("...")` and `ChatPromptTemplate.from_messages([...])`, used through `.format()`, `.partial()`, `.invoke({...})` or `chain = prompt | model`
+- `jinja2.Template("...").render(...)` and `env.from_string("...").render(...)`
+
+Templates or arguments built at run time are skipped, never guessed. So a clean result means nothing wrong was found, not that everything was checked.
+
+Add `--strict` to fail on warnings and `--format github` for annotations on pull requests. Exit codes: `0` ok, `1` problems, `2` bad input.
+
 ## Rules
 
 | Code | Level | Problem |

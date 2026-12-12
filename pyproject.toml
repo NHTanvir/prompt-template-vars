@@ -12,5 +12,8 @@ requires-python = ">=3.11"
 dependencies = ["jinja2>=3.1"]
 keywords = ["prompt-template", "llm", "langchain", "jinja2", "mustache", "linter", "prompt-engineering"]
 
+[project.scripts]
+prompt-template-vars = "prompt_template_vars.cli:main"
+
 [project.urls]
 Repository = "https://github.com/NHTanvir/prompt-template-vars"

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prompt-template-vars"
+version = "0.1.0"
+description = "prompt-template-vars is a Python library and CLI that finds missing and unused variables in LLM prompt templates."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["jinja2>=3.1"]
+keywords = ["prompt-template", "llm", "langchain", "jinja2", "mustache", "linter", "prompt-engineering"]
+
+[project.urls]
+Repository = "https://github.com/NHTanvir/prompt-template-vars"

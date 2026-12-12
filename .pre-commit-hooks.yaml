@@ -1,0 +1,6 @@
+- id: prompt-template-vars
+  name: prompt-template-vars
+  description: Find missing and unused variables in LLM prompt templates
+  entry: prompt-template-vars check
+  language: python
+  types: [python]
